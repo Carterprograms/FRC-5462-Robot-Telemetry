@@ -10,8 +10,10 @@ import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj.DataLogManager;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.RobotController;
+
 import frc.robot.telemetry.TelemetryManager;
 import frc.robot.telemetry.TelemetryConfig;
+import frc.robot.telemetry.sim.SimulatedDrivetrain;
 
 public class Robot extends TimedRobot {
   private Command m_autonomousCommand;
@@ -30,6 +32,8 @@ public class Robot extends TimedRobot {
 
     telemetryConfig = new TelemetryConfig();
     telemetry = new TelemetryManager(telemetryConfig);
+    
+    telemetry.registerSubsystem(new SimulatedDrivetrain());
   }
 
   @Override
@@ -46,6 +50,7 @@ public class Robot extends TimedRobot {
       DriverStation.isTeleop() ? "TeleOp" :
       DriverStation.isAutonomous() ? "Autonomous" : "Disabled");
 
+    telemetry.publishAll();
   }
 
   @Override

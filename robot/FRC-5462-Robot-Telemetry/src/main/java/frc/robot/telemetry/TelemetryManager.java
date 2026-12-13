@@ -2,6 +2,8 @@ package frc.robot.telemetry;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 import edu.wpi.first.util.datalog.BooleanLogEntry;
 import edu.wpi.first.util.datalog.DataLog;
@@ -20,7 +22,12 @@ public class TelemetryManager {
     // WPILib logging backend
     private final DataLog log;
 
+    
+
     // Reusable logging entries
+    private final List<TelemetrySubsystem> subsystems =
+        new ArrayList<>();
+
     private final Map<String, DoubleLogEntry> doubleEntries = 
         new HashMap<>();
 
@@ -44,6 +51,22 @@ public class TelemetryManager {
         // constructing this manager.
         log = DataLogManager.getLog();
 
+    }
+
+    public void registerSubsystem(TelemetrySubsystem subsystem) {
+        if (subsystem == null) {
+            throw new IllegalArgumentException(
+                "Telemetry subsystem cannot be null."
+            );
+        }
+
+        subsystems.add(subsystem);
+    }
+
+    public void publishAll() {
+        for (TelemetrySubsystem subsystem : subsystems) {
+            subsystem.publishTelemetry(this);
+        }
     }
 
     private boolean canLog() {
